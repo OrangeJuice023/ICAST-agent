@@ -1,61 +1,37 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requestIsAdmin } from "@/lib/auth";
 
-// Optional access control: set DASHBOARD_TOKEN and the dashboard + data APIs
-// require it. Visit /dashboard?token=YOURTOKEN once — a cookie keeps you in.
-// Leave the env var unset for open local development.
-
-const PROTECTED_PREFIXES = [
-  "/dashboard",
-  "/api/dashboard",
-  "/api/tasks",
-  "/api/waitlist",
-  "/api/appointments",
-  "/api/orders",
-  "/api/digest",
-  "/api/calls",
-  "/api/faq-suggestions",
-  "/api/businesses",
-];
-
-export function middleware(req: NextRequest) {
-  const token = process.env.DASHBOARD_TOKEN;
-  if (!token) return NextResponse.next();
-
+// Session-cookie auth for the dashboard + admin APIs. When ADMIN_PASSWORD is
+// unset (local dev), everything stays open.
+export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  if (!PROTECTED_PREFIXES.some((p) => pathname.startsWith(p))) {
+
+  // Public entry points.
+  if (pathname === "/dashboard/login" || pathname === "/api/admin/login") {
     return NextResponse.next();
   }
 
-  // Already authenticated?
-  if (req.cookies.get("aiva_token")?.value === token) {
-    return NextResponse.next();
-  }
+  const isAdminRoute =
+    pathname === "/dashboard" ||
+    pathname.startsWith("/dashboard/") ||
+    pathname.startsWith("/api/admin/") ||
+    pathname === "/api/contact";
+  // /api/contact is intentionally public (website form) — listed here only
+  // so the matcher below doesn't need updating; it always passes.
+  if (pathname === "/api/contact") return NextResponse.next();
+  if (!isAdminRoute) return NextResponse.next();
 
-  // First visit with ?token= — set the cookie and continue.
-  const supplied =
-    req.nextUrl.searchParams.get("token") ??
-    req.headers.get("x-aiva-token");
-  if (supplied === token) {
-    const url = req.nextUrl.clone();
-    url.searchParams.delete("token");
-    const res = NextResponse.redirect(url);
-    res.cookies.set("aiva_token", token, {
-      httpOnly: true,
-      sameSite: "lax",
-      maxAge: 60 * 60 * 24 * 30,
-    });
-    return res;
-  }
+  if (await requestIsAdmin(req)) return NextResponse.next();
 
   if (pathname.startsWith("/api/")) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
-  return new NextResponse(
-    "401 — this dashboard is protected. Append ?token=YOUR_TOKEN to the URL.",
-    { status: 401 }
-  );
+  const login = req.nextUrl.clone();
+  login.pathname = "/dashboard/login";
+  login.searchParams.set("next", pathname);
+  return NextResponse.redirect(login);
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/api/:path*"],
+  matcher: ["/dashboard/:path*", "/api/admin/:path*", "/api/contact"],
 };

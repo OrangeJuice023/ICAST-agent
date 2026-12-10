@@ -1,5 +1,17 @@
 # Changelog
 
+## CAST MVP (unreleased, on top of 0.3.0)
+
+- Refocused from multi-business demo to single-tenant CAST receptionist MVP.
+- Removed: appointments, orders, SMS, waitlist, broadcast, digest, onboarding,
+  multi-business, multilingual loop, metrics/FAQ-mining (see git history).
+- Added: Drizzle + Neon HTTP persistence with migrations + seed; in-memory and
+  sidecar-backed demo modes; provider-neutral AI (Anthropic REST / OpenAI-compatible)
+  with rule-based demo brain; edge-safe Twilio validation (Web Crypto, no SDK);
+  CAST website + chat widget + call simulator; admin dashboard with password
+  sessions; lead/callback/transfer tools; Cloudflare Pages + Vercel configs.
+- Fixed: uninstallable React 19 / TypeScript 7 pins → React 18.3 / TS 5.
+
 ## 0.3.0
 
 ### Fully open source

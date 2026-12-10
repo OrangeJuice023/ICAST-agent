@@ -1,365 +1,321 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
-import LiveCallDemo from "@/components/LiveCallDemo";
 import FaqAccordion from "@/components/FaqAccordion";
-import JsonLd from "@/components/JsonLd";
+import { BOOKING_URL } from "@/components/Logo";
 
-const FEATURES = [
+export const metadata = {
+  title: "CAST — Delegation Without the Extra Work",
+  description:
+    "Managed virtual assistants based in the Philippines, for leaders in the US and Canada. We train them, manage them, and stand behind the work.",
+};
+
+const FAQS = [
   {
-    icon: "📞",
-    title: "Answers every call",
-    body: "AIVA picks up 24/7 in under a second. No hold music, no missed customers, no voicemail black hole.",
+    question: "What does “managed” mean?",
+    answer:
+      "Your assistant is dedicated to your business, and CAST handles the managing: we train assistants, manage them day to day, and stand behind the work — so support is dependable from day one.",
   },
   {
-    icon: "📅",
-    title: "Books appointments",
-    body: "Checks live availability, proactively offers free slots, confirms details back, and texts an SMS confirmation.",
+    question: "Who is CAST for?",
+    answer:
+      "Business owners, directors, and executives in the US and Canada who want to hand off day-to-day work — inbox and calendar, brand and website, or projects — to someone dependable.",
   },
   {
-    icon: "🧠",
-    title: "Post-call intelligence",
-    body: "Every call gets a summary, caller sentiment, staff action items — and upsell opportunities spotted in conversation.",
+    question: "Where are assistants based?",
+    answer:
+      "Assistants are Filipino professionals based in the Philippines, working with leaders across the US and Canada, including coordination across time zones.",
   },
   {
-    icon: "🍽️",
-    title: "Takes orders",
-    body: "Full order capture with item-by-item confirmation, pickup or delivery, and an accurate total every time.",
+    question: "How do we start?",
+    answer:
+      "Book a free discovery call, take the free 5-minute Leader's Time Audit, or send a message through the contact form — the team responds within one business day.",
   },
   {
-    icon: "🌍",
-    title: "Speaks 8+ languages",
-    body: "AIVA detects the caller's language mid-sentence and switches instantly — greetings in English, dessert in Spanish.",
-  },
-  {
-    icon: "✨",
-    title: "Onboards itself",
-    body: "Describe your business in plain English. AIVA generates its own services, FAQs and menu — live in minutes.",
+    question: "How much does it cost?",
+    answer:
+      "Pricing is matched to the role and workload on your free discovery call, so the recommendation fits what you actually need to hand off.",
   },
 ];
 
-const INDUSTRIES = [
-  {
-    icon: "🏥",
-    name: "Clinics",
-    body: "Appointment booking, insurance questions and walk-in guidance — while your front desk focuses on patients in the room.",
-  },
-  {
-    icon: "💇",
-    name: "Salons",
-    body: "Bookings for cuts, color and spa services, stylist availability, and product questions handled while your team keeps working.",
-  },
-  {
-    icon: "🍕",
-    name: "Restaurants",
-    body: "Phone orders taken accurately during the dinner rush, reservations booked, and menu questions answered in any language.",
-  },
-  {
-    icon: "🏨",
-    name: "Hotels",
-    body: "Room availability, rate questions, spa bookings, and airport pickups — a concierge that never sleeps.",
-  },
-];
-
-const TESTIMONIALS = [
-  {
-    quote:
-      "We used to miss 30+ calls a week during dinner service. Now every single one is answered — and the order totals are always right.",
-    name: "Marco B.",
-    role: "Owner, Bella Notte Trattoria",
-  },
-  {
-    quote:
-      "Half our patients prefer Hindi. AIVA switches languages mid-call like it's nothing. Our front desk finally breathes.",
-    name: "Dr. Priya S.",
-    role: "Sunrise Family Clinic",
-  },
-  {
-    quote:
-      "The upsell radar paid for itself in a month. It noticed callers kept asking about keratin — we added it to the menu.",
-    name: "Elena R.",
-    role: "Luxe Hair & Beauty",
-  },
-];
-
-const OPEN_SOURCE_POINTS = [
-  {
-    icon: "🔓",
-    title: "MIT licensed, forever",
-    body: "No paid tiers, no locked features, no per-seat pricing. Every capability on this page is in the repo — clone it and it's yours.",
-  },
-  {
-    icon: "🏠",
-    title: "Self-hosted, your data",
-    body: "Transcripts, customer numbers and bookings live on your infrastructure. Nothing phones home.",
-  },
-  {
-    icon: "🛠️",
-    title: "Built to be hacked on",
-    body: "Typed end to end, unit-tested guardrails, a documented architecture, and a single-file storage contract you can swap for Postgres.",
-  },
-];
-
-const LANGS = ["English", "हिन्दी", "Español", "Français", "Deutsch", "Italiano", "Português", "日本語"];
-
-export default function Home() {
+export default function HomePage() {
   return (
     <>
-      <JsonLd />
-      <Navbar />
-      <main className="overflow-x-clip">
-        {/* ---------- Hero ---------- */}
-        <section className="relative pb-24 pt-16 md:pt-24">
-          <div className="orb left-[-10%] top-[-5%] h-96 w-96 animate-orb bg-brand-600/50" aria-hidden />
-          <div className="orb right-[-12%] top-[30%] h-[28rem] w-[28rem] animate-orb bg-purple-600/40 [animation-delay:-8s]" aria-hidden />
+      {/* Hero — asymmetric editorial */}
+      <section className="border-b border-slate-200">
+        <div className="container-page grid gap-10 py-16 md:grid-cols-[1.5fr_1fr] md:py-24">
+          <Reveal>
+            <p className="eyebrow">Managed virtual assistants · Philippines → US & Canada</p>
+            <h1 className="mt-4 font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-6xl">
+              Delegation without the extra work.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
+              Your dedicated assistant takes over the day-to-day — inbox and calendar,
+              brand and website, or projects. CAST trains them, manages them, and
+              stands behind the work.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="btn-primary">
+                Book a Free Discovery Call
+              </a>
+              <Link href="/services" className="btn-secondary">
+                Explore Services
+              </Link>
+            </div>
+          </Reveal>
+          <Reveal className="md:pt-16">
+            <aside className="card">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+                What leaders hand off first
+              </h2>
+              <ul className="mt-4 space-y-4">
+                <li>
+                  <Link href="/services#executive" className="group block">
+                    <span className="font-semibold text-ink group-hover:text-brand-700">
+                      Inbox & calendar →
+                    </span>
+                    <span className="block text-sm text-slate-600">
+                      Executive Assistant keeps the day-to-day running.
+                    </span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services#creative" className="group block">
+                    <span className="font-semibold text-ink group-hover:text-brand-700">
+                      Brand & website →
+                    </span>
+                    <span className="block text-sm text-slate-600">
+                      Creative Assistant keeps you looking current.
+                    </span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services#project" className="group block">
+                    <span className="font-semibold text-ink group-hover:text-brand-700">
+                      Projects →
+                    </span>
+                    <span className="block text-sm text-slate-600">
+                      Project Manager keeps everything moving.
+                    </span>
+                  </Link>
+                </li>
+              </ul>
+            </aside>
+          </Reveal>
+        </div>
+      </section>
 
-          <div className="container-page relative grid items-center gap-14 lg:grid-cols-2">
+      {/* How it works */}
+      <section className="container-page py-16 md:py-20">
+        <Reveal>
+          <h2 className="max-w-2xl font-display text-3xl font-bold tracking-tight md:text-4xl">
+            From overloaded to organized in three steps
+          </h2>
+        </Reveal>
+        <div className="mt-10 space-y-0">
+          {[
+            {
+              n: "01",
+              t: "Start with a conversation",
+              d: "Book a free discovery call — or take the 5-minute Leader's Time Audit to see exactly where your hours go and what a managed assistant could take over.",
+            },
+            {
+              n: "02",
+              t: "Get your dedicated match",
+              d: "CAST pairs you with an assistant who fits how you work — executive, creative, or project support — dedicated to your business.",
+            },
+            {
+              n: "03",
+              t: "Stay focused while we manage",
+              d: "Your assistant is ready from day one. CAST handles the managing, so your day-to-day gets more organized while you grow the business.",
+            },
+          ].map((s) => (
+            <Reveal key={s.n} className="grid gap-2 border-t border-slate-200 py-8 md:grid-cols-[80px_1fr_1.4fr] md:gap-6">
+              <span className="font-display text-2xl font-bold text-brand-600">{s.n}</span>
+              <h3 className="text-xl font-semibold">{s.t}</h3>
+              <p className="leading-relaxed text-slate-600">{s.d}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* Services preview — alternating editorial rows */}
+      <section className="border-y border-slate-200 bg-white">
+        <div className="container-page py-16 md:py-20">
+          <Reveal>
+            <p className="eyebrow">Services</p>
+            <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight md:text-4xl">
+              One assistant for the work you keep doing yourself
+            </h2>
+            <p className="mt-3 max-w-2xl text-slate-600">
+              Each assistant covers a different part of your work. Start with the one
+              you need most.
+            </p>
+          </Reveal>
+          <div className="mt-10 space-y-12">
+            <Reveal className="grid gap-6 md:grid-cols-2">
+              <div>
+                <h3 className="font-display text-2xl font-bold">Executive Assistant</h3>
+                <p className="mt-2 font-medium text-brand-700">
+                  The one who keeps your day-to-day running.
+                </p>
+                <p className="mt-3 leading-relaxed text-slate-600">
+                  Calendar, inbox, follow-ups, admin and documentation — handled the
+                  way you like to work, with AI-drafted replies reviewed before
+                  anything goes out.
+                </p>
+                <Link href="/services#executive" className="mt-4 inline-block font-semibold text-brand-700 underline-offset-4 hover:underline">
+                  What an EA handles →
+                </Link>
+              </div>
+              <div className="md:pl-10 md:pt-14">
+                <h3 className="font-display text-2xl font-bold">Creative Assistant</h3>
+                <p className="mt-2 font-medium text-brand-700">
+                  The creative eye behind your business.
+                </p>
+                <p className="mt-3 leading-relaxed text-slate-600">
+                  Branding, marketing materials, website updates — your business keeps
+                  looking as good as the work you do, even in your busiest weeks.
+                </p>
+                <Link href="/services#creative" className="mt-4 inline-block font-semibold text-brand-700 underline-offset-4 hover:underline">
+                  What a CA handles →
+                </Link>
+              </div>
+            </Reveal>
+            <Reveal className="max-w-2xl">
+              <h3 className="font-display text-2xl font-bold">Project Manager</h3>
+              <p className="mt-2 font-medium text-brand-700">
+                The steady hand that keeps every project moving.
+              </p>
+              <p className="mt-3 leading-relaxed text-slate-600">
+                Tasks, deadlines, check-ins and coordination across people, tools,
+                and time zones — from first task to final deliverable.
+              </p>
+              <Link href="/services#project" className="mt-4 inline-block font-semibold text-brand-700 underline-offset-4 hover:underline">
+                What a PM handles →
+              </Link>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Why CAST */}
+      <section className="bg-brand-950 text-white">
+        <div className="container-page grid gap-10 py-16 md:grid-cols-[1.2fr_1fr] md:py-20">
+          <Reveal>
+            <p className="eyebrow !text-brand-300">Why CAST</p>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-4xl">
+              Partnership, not task lists
+            </h2>
+            <p className="mt-4 max-w-xl leading-relaxed text-slate-300">
+              CAST aims to make lasting partnership the benchmark for virtual
+              support — dependable help as a permanent part of how great businesses
+              are led, delivered by Filipino professionals trusted to thrive on the
+              global stage.
+            </p>
+            <Link href="/about" className="btn-secondary mt-8 !border-white/20 !bg-transparent !text-white hover:!border-white">
+              More About CAST
+            </Link>
+          </Reveal>
+          <div className="space-y-6 md:pt-14">
+            {[
+              ["Trained", "Assistants learn your tools, routines, and how you communicate."],
+              ["Managed", "CAST handles day-to-day management — you don't supervise, you delegate."],
+              ["Stood behind", "We stand behind each pairing, so the work gets handled."],
+            ].map(([t, d]) => (
+              <Reveal key={t}>
+                <h3 className="text-lg font-semibold text-white">{t}</h3>
+                <p className="mt-1 text-slate-300">{d}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Client proof — real testimonials from castph.com */}
+      <section className="container-page py-16 md:py-20">
+        <Reveal>
+          <h2 className="max-w-2xl font-display text-3xl font-bold tracking-tight md:text-4xl">
+            Organized support since day one
+          </h2>
+          <p className="mt-3 text-slate-600">What CAST clients say, in their own words.</p>
+        </Reveal>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <Reveal>
+            <figure className="card h-full">
+              <blockquote className="leading-relaxed text-slate-700">
+                “I have had the privilege to work with the CAST team for over two
+                years. Not only do I have an amazing executive assistant through
+                CAST who provides excellent operational coordination for me and my
+                team, but I have also worked with the CAST team on a number of
+                individual projects. In each instance, I have found them to be
+                flexible and professional, and their work is high quality.”
+              </blockquote>
+              <figcaption className="mt-4 text-sm font-semibold">
+                Dave <span className="font-normal text-slate-500">— International Ministry</span>
+              </figcaption>
+            </figure>
+          </Reveal>
+          <Reveal>
+            <figure className="card h-full">
+              <blockquote className="leading-relaxed text-slate-700">
+                “What impressed me most was how prepared CAST was from day one. The
+                systems, structure, onboarding process, and handover were already in
+                place. Instead of spending time figuring things out, we were able
+                to focus on moving work forward quickly and confidently.”
+              </blockquote>
+              <figcaption className="mt-4 text-sm font-semibold">
+                Kevin <span className="font-normal text-slate-500">— Real Estate Investing & Construction</span>
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="border-t border-slate-200 bg-white">
+        <div className="container-page grid gap-8 py-16 md:grid-cols-[1fr_1.6fr] md:py-20">
+          <Reveal>
+            <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
+              Questions, answered
+            </h2>
+            <p className="mt-3 text-slate-600">
+              Still curious? Send a message — the team responds within one business
+              day.
+            </p>
+            <Link href="/contact" className="btn-secondary mt-6">
+              Contact Us
+            </Link>
+          </Reveal>
+          <Reveal>
+            <FaqAccordion items={FAQS} />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="container-page py-16 md:py-20">
+        <Reveal className="card !border-brand-600/30 !bg-brand-50 px-8 py-10 md:px-12">
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div>
-              <Reveal>
-                <p className="eyebrow">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                  </span>
-                  Your 24/7 AI receptionist
-                </p>
-              </Reveal>
-              <Reveal delay={100}>
-                <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
-                  Never miss
-                  <br />
-                  another call.
-                  <br />
-                  <em className="text-gradient not-italic">AIVA answers.</em>
-                </h1>
-              </Reveal>
-              <Reveal delay={200}>
-                <p className="mt-6 max-w-md text-lg leading-relaxed text-slate-400">
-                  AIVA answers your phone, books appointments, takes orders and
-                  answers questions — in your customer&apos;s language. Built
-                  for clinics, salons, restaurants and hotels.
-                </p>
-              </Reveal>
-              <Reveal delay={300}>
-                <div className="mt-9 flex flex-wrap gap-4">
-                  <Link href="/demo" className="btn-primary">
-                    🎙️ Talk to AIVA now
-                  </Link>
-                  <Link href="/onboard" className="btn-secondary">
-                    ✨ Build yours in 2 minutes
-                  </Link>
-                </div>
-              </Reveal>
-              <Reveal delay={400}>
-                <div className="mt-10 flex items-center gap-8 text-sm text-slate-500">
-                  {[
-                    ["<1s", "answer time"],
-                    ["24/7", "always on"],
-                    ["8+", "languages"],
-                  ].map(([stat, label]) => (
-                    <div key={label}>
-                      <div className="font-display text-2xl font-semibold text-slate-100">{stat}</div>
-                      <div className="mt-0.5">{label}</div>
-                    </div>
-                  ))}
-                </div>
-              </Reveal>
-            </div>
-
-            <Reveal delay={250} className="relative">
-              <LiveCallDemo />
-            </Reveal>
-          </div>
-
-          {/* language marquee */}
-          <div className="marquee-mask relative mt-20 overflow-hidden">
-            <div className="flex w-max animate-marquee gap-4">
-              {[...LANGS, ...LANGS, ...LANGS, ...LANGS].map((l, i) => (
-                <span
-                  key={i}
-                  className="whitespace-nowrap rounded-full border border-white/5 bg-white/[0.03] px-5 py-2 text-sm text-slate-400"
-                >
-                  {l}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- Features ---------- */}
-        <section id="features" className="py-24">
-          <div className="container-page">
-            <Reveal>
-              <p className="eyebrow">Capabilities</p>
-              <h2 className="mt-4 max-w-xl font-display text-4xl font-semibold tracking-tight md:text-5xl">
-                Everything a great receptionist does.
-                <span className="text-slate-500"> And a few things none can.</span>
+              <h2 className="font-display text-3xl font-bold tracking-tight">
+                Not sure what to hand off first?
               </h2>
-            </Reveal>
-            <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {FEATURES.map((f, i) => (
-                <Reveal key={f.title} delay={i * 80}>
-                  <div className="card card-hover h-full">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500/20 to-purple-500/20 text-2xl">
-                      {f.icon}
-                    </div>
-                    <h3 className="mt-5 text-lg font-semibold">{f.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-400">{f.body}</p>
-                  </div>
-                </Reveal>
-              ))}
+              <p className="mt-2 max-w-xl text-slate-600">
+                Take the free 5-minute Leader&apos;s Time Audit, or talk it through on
+                a free discovery call.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="btn-primary">
+                Book a Free Discovery Call
+              </a>
+              <Link href="/contact" className="btn-secondary">
+                Send a Message
+              </Link>
             </div>
           </div>
-        </section>
-
-        {/* ---------- Industries ---------- */}
-        <section id="industries" className="relative py-24">
-          <div className="orb left-[40%] top-[10%] h-80 w-80 animate-orb bg-brand-700/30" aria-hidden />
-          <div className="container-page relative">
-            <Reveal>
-              <p className="eyebrow">Industries</p>
-              <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
-                Built for your front desk.
-              </h2>
-            </Reveal>
-            <div className="mt-14 grid gap-5 md:grid-cols-2">
-              {INDUSTRIES.map((ind, i) => (
-                <Reveal key={ind.name} delay={i * 100}>
-                  <div className="card card-hover flex h-full gap-5">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500/15 to-purple-500/15 text-3xl">
-                      {ind.icon}
-                    </div>
-                    <div>
-                      <h3 className="font-display text-xl font-semibold">{ind.name}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-400">{ind.body}</p>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- Testimonials ---------- */}
-        <section className="py-24">
-          <div className="container-page">
-            <Reveal>
-              <p className="eyebrow">Loved by owners</p>
-              <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
-                The phone stopped being a problem.
-              </h2>
-            </Reveal>
-            <div className="mt-14 grid gap-5 lg:grid-cols-3">
-              {TESTIMONIALS.map((t, i) => (
-                <Reveal key={t.name} delay={i * 100}>
-                  <figure className="card card-hover flex h-full flex-col">
-                    <div className="text-brand-400" aria-hidden>★★★★★</div>
-                    <blockquote className="mt-4 flex-1 font-display text-lg leading-relaxed text-slate-200">
-                      “{t.quote}”
-                    </blockquote>
-                    <figcaption className="mt-6 text-sm">
-                      <div className="font-semibold">{t.name}</div>
-                      <div className="text-slate-500">{t.role}</div>
-                    </figcaption>
-                  </figure>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- Open source ---------- */}
-        <section id="open-source" className="relative py-24">
-          <div className="orb right-[5%] top-[20%] h-72 w-72 animate-orb bg-purple-700/30" aria-hidden />
-          <div className="container-page relative">
-            <Reveal>
-              <div className="text-center">
-                <p className="eyebrow">100% free &amp; open source</p>
-                <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
-                  No pricing page. Just a repo.
-                </h2>
-                <p className="mx-auto mt-4 max-w-xl text-slate-400">
-                  AIVA is MIT-licensed community software. You pay your own
-                  Anthropic and Twilio usage — and nothing to us, ever.
-                </p>
-              </div>
-            </Reveal>
-            <div className="mx-auto mt-14 grid max-w-4xl gap-5 lg:grid-cols-3">
-              {OPEN_SOURCE_POINTS.map((p, i) => (
-                <Reveal key={p.title} delay={i * 100}>
-                  <div className="card card-hover h-full">
-                    <div className="text-3xl">{p.icon}</div>
-                    <h3 className="mt-4 text-lg font-semibold">{p.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-400">{p.body}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-            <Reveal delay={200}>
-              <div className="mt-10 flex justify-center">
-                <a
-                  href="https://github.com/7XLabs/aiva"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-primary"
-                >
-                  ⭐ Star on GitHub
-                </a>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ---------- FAQ ---------- */}
-        <section className="py-24">
-          <div className="container-page">
-            <Reveal>
-              <div className="text-center">
-                <p className="eyebrow">FAQ</p>
-                <h2 className="mt-4 font-display text-4xl font-semibold tracking-tight">
-                  Questions, answered.
-                </h2>
-              </div>
-            </Reveal>
-            <Reveal delay={150}>
-              <div className="mt-12">
-                <FaqAccordion />
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ---------- CTA ---------- */}
-        <section className="pb-28">
-          <div className="container-page">
-            <Reveal>
-              <div className="card-glow">
-                <div className="relative overflow-hidden !p-14 text-center">
-                  <div className="orb left-[20%] top-[-40%] h-64 w-64 animate-orb bg-brand-500/40" aria-hidden />
-                  <h2 className="relative font-display text-4xl font-semibold tracking-tight md:text-5xl">
-                    Hear AIVA for yourself.
-                  </h2>
-                  <p className="relative mx-auto mt-4 max-w-xl text-slate-400">
-                    Speak to AIVA in your browser and watch it book an
-                    appointment, take an order, and switch languages — live.
-                  </p>
-                  <div className="relative mt-9 flex flex-wrap justify-center gap-4">
-                    <Link href="/demo" className="btn-primary">
-                      🎙️ Start the demo
-                    </Link>
-                    <Link href="/onboard" className="btn-secondary">
-                      Build your receptionist
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      </main>
-      <Footer />
+        </Reveal>
+      </section>
     </>
   );
 }
-

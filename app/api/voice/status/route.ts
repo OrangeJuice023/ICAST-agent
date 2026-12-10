@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getBusiness, getCall, upsertCall } from "@/lib/db";
-import { analyzeCall } from "@/lib/insights";
-import { isValidTwilioRequest } from "@/lib/twilioAuth";
+import { getStore } from "@/lib/db";
+import { analyzeCall } from "@/lib/receptionist/postcall";
+import { validateTwilioWebhook } from "@/lib/twilioVerify";
 
-export const runtime = "nodejs";
+export const runtime = "edge";
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
 
 // Twilio status callback: fires when the call actually ends (hangup, error,
 // no-answer). Finalizes calls that never said "goodbye" — without this they
@@ -13,28 +12,29 @@ export const maxDuration = 60;
 // Configure on the Twilio number as the "Call status changes" webhook.
 export async function POST(req: NextRequest) {
   const form = await req.formData();
-  if (!isValidTwilioRequest(req, form)) {
+  if (!(await validateTwilioWebhook(req, form))) {
     return new NextResponse("invalid signature", { status: 403 });
   }
 
   const callSid = String(form.get("CallSid") ?? "");
   const status = String(form.get("CallStatus") ?? "");
+  const duration = Number(form.get("CallDuration") ?? NaN);
 
   if (!["completed", "busy", "failed", "no-answer", "canceled"].includes(status)) {
     return NextResponse.json({ ok: true });
   }
 
-  const call = callSid ? await getCall(callSid) : undefined;
+  const store = getStore();
+  const call = callSid ? await store.getCall(callSid) : undefined;
   if (!call) return NextResponse.json({ ok: true });
 
   if (!call.endedAt) {
     call.endedAt = new Date().toISOString();
+    if (Number.isFinite(duration)) call.durationSec = duration;
     if (call.transcript.length === 0) call.outcome = "missed";
-    await upsertCall(call);
-
-    const business = await getBusiness(call.businessId);
-    if (business && call.transcript.length > 0) {
-      void analyzeCall(business, call).catch(() => {});
+    await store.upsertCall(call);
+    if (call.transcript.length > 0) {
+      void analyzeCall(store, call).catch(() => {});
     }
   }
 

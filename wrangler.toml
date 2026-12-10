@@ -1,0 +1,10 @@
+# Cloudflare Pages configuration for the CAST site + receptionist.
+# Deploy with: npm run pages:build, then `wrangler pages deploy`
+# (or connect the repo in the Cloudflare dashboard, see DEPLOYMENT.md).
+name = "cast-receptionist"
+compatibility_date = "2024-12-01"
+
+# Secrets are set via the dashboard or `wrangler pages secret put`:
+# DATABASE_URL, AI_API_KEY (or ANTHROPIC_API_KEY / OPENAI_API_KEY),
+# TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_PHONE_NUMBER,
+# TRANSFER_NUMBER, ADMIN_PASSWORD, SESSION_SECRET, NEXT_PUBLIC_APP_URL.

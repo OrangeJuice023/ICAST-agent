@@ -1,19 +1,35 @@
 import { NextResponse } from "next/server";
-import { env, integrationSummary } from "@/lib/env";
+import { isAiConfigured, aiProviderName, aiModel } from "@/lib/ai";
+import { isDemoMode } from "@/lib/db";
+import { isAuthConfigured } from "@/lib/auth";
 
-export const runtime = "nodejs";
+export const runtime = "edge";
 export const dynamic = "force-dynamic";
 
-// Uptime probe: reports which integrations are configured.
 export async function GET() {
+  const twilio =
+    Boolean(process.env.TWILIO_ACCOUNT_SID) &&
+    Boolean(process.env.TWILIO_AUTH_TOKEN) &&
+    Boolean(process.env.TWILIO_PHONE_NUMBER);
   return NextResponse.json({
-    status: "ok",
-    time: new Date().toISOString(),
+    ok: true,
+    demoMode: isDemoMode(),
     integrations: {
-      anthropic: env.hasAnthropic(),
-      twilio: env.hasTwilio(),
-      dashboardAuth: env.hasDashboardAuth(),
+      ai: isAiConfigured(),
+      aiProvider: isAiConfigured() ? aiProviderName() : null,
+      aiModel: isAiConfigured() ? aiModel() : null,
+      twilio,
+      database: !isDemoMode(),
+      dashboardAuth: isAuthConfigured(),
     },
-    notes: integrationSummary(),
+    notes: [
+      isDemoMode()
+        ? "DATABASE_URL unset — running in demo mode with in-memory sample data."
+        : "Database connected.",
+      isAiConfigured()
+        ? "AI receptionist brain active."
+        : "No AI key — rule-based demo brain active.",
+      twilio ? "Twilio configured." : "Twilio not set — use /demo to simulate calls.",
+    ],
   });
 }

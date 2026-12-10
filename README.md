@@ -1,153 +1,105 @@
-<div align="center">
+# CAST Website + AI Receptionist MVP
 
-# 📞 AIVA — Open-Source AI Voice Agent & AI Receptionist
+A CAST-branded website with an AI receptionist (voice + chat), lead capture,
+and an admin dashboard. Built on [Aiva](https://github.com/7XLabs/Aiva) (MIT —
+see [LICENSE](LICENSE) and attribution below).
 
-**An AI phone receptionist / virtual receptionist that answers calls 24/7, books appointments, takes restaurant orders, answers FAQs, and speaks 8+ languages — built with Claude, Twilio Voice and Next.js.**
+**Deploy targets:** Vercel and Cloudflare Pages from this same codebase.
+All API routes run on the edge runtime; persistence is Drizzle ORM over Neon's
+HTTP driver (works on Node and edge). No filesystem writes, no Node-only APIs
+in shipped code.
 
-[![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)](https://nextjs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Claude](https://img.shields.io/badge/Claude-Opus_4.8-d97757)](https://www.anthropic.com)
-[![Twilio](https://img.shields.io/badge/Twilio-Voice-F22F46?logo=twilio&logoColor=white)](https://www.twilio.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+## What it does
 
-*AI receptionist · voice agent · answering service · appointment booking bot · phone order automation · conversational IVR replacement*
+- **Website** (`/`, `/services`, `/about`, `/contact`) — CAST positioning,
+  services, and a working contact form. Content is from castph.com.
+- **Voice receptionist** (`/api/voice/*`) — answers Twilio calls, speaks from
+  the approved knowledge base, captures leads conversationally, transfers to
+  sales when configured, takes callback messages otherwise, and writes a
+  post-call summary with follow-up flags.
+- **Chatbot** (floating widget + `/api/chat`) — same brain and knowledge base
+  as the voice agent, with lead capture and dashboard persistence.
+- **Call simulator** (`/demo`) — drives the real receptionist brain in the
+  browser and saves a clearly-labeled *simulated* call record. No real call.
+- **Admin dashboard** (`/dashboard`) — overview, call records with transcripts
+  and summaries, lead management (status + notes), knowledge-base CRUD, and
+  settings. Password login with signed session cookies.
 
-</div>
-
----
-
-## What is AIVA?
-
-AIVA is a complete, self-hostable **AI voice agent** (think: AI answering service / AI front desk) for small businesses — **clinics, salons, restaurants and hotels**. A caller dials your number; AIVA answers in under a second, holds a natural conversation in the caller's language, and actually *finishes the job*: it books the appointment, takes the order, answers the question, or hands off to a human with full context.
-
-Unlike a phone tree or IVR, there are no menus. Unlike most "AI receptionist" SaaS products, AIVA is open source, runs on your own infrastructure, and **configures itself from a plain-English description of your business**.
-
-## ✨ Features
-
-| Capability | What it does |
-|---|---|
-| 📞 **24/7 call answering** | Twilio Voice webhook → Claude conversation loop → natural spoken replies |
-| 📅 **Appointment booking** | Live availability checks, proactive free-slot suggestions, double-booking protection, SMS confirmations |
-| 🍽️ **Phone orders** | Item-by-item capture validated against the live menu — no $0 mystery items, accurate totals |
-| ❓ **FAQ answering** | Answers from your business knowledge base; never invents prices or policies |
-| 🌍 **8+ languages** | Detects the caller's language mid-sentence and switches voice + speech recognition to match (English, Hindi, Spanish, French, German, Italian, Portuguese, Japanese) |
-| 🧠 **Post-call intelligence** | Every call auto-analyzed: summary, sentiment, intent, resolution, staff action items, **upsell opportunities** |
-| 👋 **Caller memory** | Recognizes returning customers by number — greets them by name, knows their history |
-| ✨ **AI self-onboarding** | Describe your business in a paragraph; Claude generates the entire receptionist configuration |
-| 🤖 **AI business reports** | Aggregate reasoning across all calls: trends, risks, concrete revenue recommendations |
-| ✅ **Action item queue** | Callback requests and follow-ups become a live staff task list |
-| 💬 **SMS layer** | Instant booking confirmations + a cron-able next-day reminder engine with dedup |
-| 📈 **Analytics dashboard** | Automation rate, sentiment, intents, languages, peak hours, upsell radar |
-| 🛠️ **Live knowledge editing** | Change services/FAQs in the dashboard; AIVA knows on the very next call |
-
-## 🆚 AIVA vs the alternatives
-
-| | AIVA | Traditional IVR | Human answering service | Voicemail |
-|---|---|---|---|---|
-| Answers instantly, 24/7 | ✅ | ✅ | ⚠️ business hours | ✅ |
-| Natural conversation | ✅ | ❌ press 1… | ✅ | ❌ |
-| Books & orders end-to-end | ✅ | ❌ | ⚠️ relay only | ❌ |
-| Speaks caller's language | ✅ 8+ | ❌ | ⚠️ rarely | ❌ |
-| Remembers returning callers | ✅ | ❌ | ❌ | ❌ |
-| Per-call analytics & sentiment | ✅ | ❌ | ❌ | ❌ |
-| Cost | **Free (MIT)** — self-host | $$ | $$$$ | lost revenue |
-
-## 🚀 Quick start
+## Quick start (no credentials — demo mode)
 
 ```bash
-git clone https://github.com/7XLabs/aiva.git
-cd aiva
 npm install
-cp .env.example .env.local   # add your ANTHROPIC_API_KEY
+npm run dev:demo
+```
+
+This starts the app on http://localhost:3100 plus a local demo-state sidecar
+on :3101 (shared JSON persistence across routes, stored in gitignored
+`data/demo-store.json`). Without `DATABASE_URL`/AI keys/Twilio, the app runs
+in **explicitly labeled demo mode**: realistic sample data and a rule-based
+receptionist brain. Reset demo data: `POST http://127.0.0.1:3101/reset`.
+
+Try it:
+
+1. Open http://localhost:3100/demo — hold a simulated call, end it, and see
+   the record under `/dashboard/calls`.
+2. Chat via the floating widget — leave contact details, watch a lead appear
+   under `/dashboard/leads`.
+3. Edit `/dashboard/knowledge` — the next conversation uses the new answer.
+4. `GET /api/health` shows which integrations are live.
+
+## Full setup
+
+```bash
+cp .env.example .env.local   # fill in values below
+npm run db:migrate           # create tables (needs DATABASE_URL)
+npm run db:seed              # load CAST knowledge base + settings
 npm run dev
 ```
 
-Open http://localhost:3000 — then:
+| Variable | Required for | Notes |
+|---|---|---|
+| `DATABASE_URL` | Persistence | Neon Postgres recommended (HTTP driver). Unset = demo mode. |
+| `AI_PROVIDER` | AI brain | `anthropic` (default) or `openai-compatible`. |
+| `AI_API_KEY` | AI brain | Or `ANTHROPIC_API_KEY` / `OPENAI_API_KEY`. Unset = rule-based demo brain. |
+| `AI_MODEL` | AI brain | Default `claude-opus-4-8` / `gpt-4o-mini`. |
+| `AI_BASE_URL` | openai-compatible | Default `https://api.openai.com/v1`. |
+| `TWILIO_ACCOUNT_SID` / `TWILIO_AUTH_TOKEN` / `TWILIO_PHONE_NUMBER` | Live calls | Unset = webhook signature checks skipped (dev) — see [Twilio setup](docs/TWILIO.md). |
+| `TRANSFER_NUMBER` | Legacy | Prefer the dashboard **Settings → Sales transfer number**. |
+| `ADMIN_PASSWORD` / `SESSION_SECRET` | Dashboard lock | Unset = dashboard open (local dev only). |
+| `NEXT_PUBLIC_APP_URL` | Webhooks/links | Public base URL of the deployment. |
 
-- **/** — product landing page
-- **/onboard** — describe your business, get a working receptionist
-- **/demo** — talk to AIVA in your browser (mic or keyboard); hang up to see post-call intelligence
-- **/dashboard** — calls, appointments, orders, action items, analytics, knowledge editor
+## Scripts
 
-To connect a real phone number, see [DEPLOYMENT.md](DEPLOYMENT.md).
+| Script | Purpose |
+|---|---|
+| `npm run dev` / `dev:demo` | Dev server / dev + demo sidecar |
+| `npm test` / `run typecheck` / `run build` | Tests / types / production build |
+| `npm run db:generate` / `db:migrate` / `db:seed` | Drizzle migration workflow + seed |
+| `npm run pages:build` | Cloudflare Pages adapter build (run on Linux/macOS/CI — the adapter shells out in ways Windows doesn't support) |
+| `npm run doctor` | Environment diagnostics |
 
-## 🏗️ How it works
+## Deploy
 
-```
-Caller ──▶ Twilio Voice ──▶ /api/voice/incoming   (greeting + <Gather> speech)
-                       └──▶ /api/voice/respond    (speech → Claude → TwiML reply)
-                                     │
-                                     ▼
-                     lib/agent — Claude Opus 4.8 tool loop
-                     ├─ check_availability   ├─ find_free_slots
-                     ├─ book_appointment     ├─ take_order
-                     ├─ set_language         ├─ request_callback
-                     └─ transfer_to_human
-                                     │
-                                     ▼
-                     lib/insights — post-call analysis (structured output)
-                     lib/digest   — cross-call business reports
-                                     │
-                                     ▼
-                     /dashboard — live operations view
-```
+See [DEPLOYMENT.md](DEPLOYMENT.md) for Vercel and Cloudflare Pages
+instructions, [docs/TWILIO.md](docs/TWILIO.md) for phone-number setup, and
+[REMAINING.md](REMAINING.md) for what still needs CAST credentials/approval.
 
-The agent runs a bounded tool-use loop with **server-side guardrails**: bookings re-verify slot availability at write time, orders are validated against the live menu, out-of-hours and past-date requests are rejected with corrective feedback the model uses to recover — the model is never trusted to have validated anything.
+## Architecture
 
-## 📁 Project structure
-
-```
-app/
-  page.tsx               # landing page
-  onboard/               # AI self-onboarding wizard
-  demo/                  # in-browser voice demo (Web Speech API)
-  dashboard/             # overview, calls, appointments, orders, tasks, analytics, knowledge
-  api/chat               # demo conversation endpoint
-  api/voice/*            # Twilio webhooks
-  api/digest             # AI business report
-  api/reminders/run      # SMS reminder cron endpoint
-lib/
-  agent/                 # Claude brain: prompt, tools, hardened loop
-  insights.ts            # post-call intelligence
-  digest.ts              # cross-call aggregate reports
-  callerMemory.ts        # returning-caller recognition
-  slots.ts               # hours-aware free-slot computation
-  db.ts                  # JSON file store (swap for a DB in prod)
+```text
+Caller ──▶ Twilio Voice ──▶ /api/voice/incoming (greeting + <Gather>)
+                        └──▶ /api/voice/respond (speech → receptionist turn → TwiML)
+                        └──▶ /api/voice/status  (finalize + post-call analysis)
+Visitor ──▶ Chat widget ──▶ /api/chat (same turn runner, conversation persisted)
+Team ──▶ /dashboard ◀── /api/admin/* (overview, calls, leads, kb, settings)
+                                    ▲
+Store: DATABASE_URL ? Drizzle/Neon : demo sidecar (local) / memory (fallback)
+Brain: AI key ? provider w/ tools (capture_lead, request_transfer, take_message)
+                 : rule-based demo brain over the same KB
 ```
 
-## 🗺️ Roadmap
+## Attribution
 
-- [ ] Calendar sync (Google Calendar / Cal.com)
-- [ ] Realtime voice (streaming STT/TTS) for sub-second turnarounds
-- [ ] WhatsApp & web-chat channels sharing the same brain
-- [ ] Postgres adapter
-- [ ] Outbound campaigns (reminder & win-back calls)
-
-## 📚 Documentation
-
-- [API reference](docs/API.md) — every endpoint and agent tool
-- [Architecture](docs/ARCHITECTURE.md) — how the pieces fit and why
-- [FAQ](docs/FAQ.md) — common questions
-- [Deployment](DEPLOYMENT.md) — Vercel + Twilio setup
-- [Changelog](CHANGELOG.md)
-
-## 🧪 Quality
-
-```bash
-npm test          # unit tests (agent guardrails, scheduling, TwiML, i18n)
-npm run typecheck # strict TypeScript
-npm run build     # production build
-npm run doctor    # check which integrations are configured
-npm run seed:demo # fill the dashboard with realistic demo data
-npm run eval      # live agent behavior evals (needs ANTHROPIC_API_KEY)
-```
-
-CI runs typecheck, tests and build on every push.
-
-## 🤝 Contributing
-
-PRs welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## 📄 License
-
-[MIT](LICENSE) © 7XLabs
+Voice-loop architecture adapted from [Aiva](https://github.com/7XLabs/Aiva)
+by 7XLabs, MIT licensed. Original `LICENSE` retained; appointments, orders,
+SMS, and multi-business features were removed as out of scope for this MVP.

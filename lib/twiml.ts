@@ -1,6 +1,7 @@
-// Tiny TwiML helpers — kept dependency-free (string XML) so the voice
-// webhooks stay fast and easy to reason about.
-import { getLanguage } from "./languages";
+// Tiny TwiML helpers — dependency-free string XML so the voice webhooks
+// stay fast and easy to reason about. Single locale/voice (en-US).
+const TWILIO_LOCALE = "en-US";
+const TWILIO_VOICE = "Polly.Joanna";
 
 function esc(s: string): string {
   return s
@@ -15,17 +16,12 @@ export function twimlResponse(inner: string): string {
 }
 
 // Say something, then listen for the caller's speech and post it to actionUrl.
-export function sayAndGather(
-  text: string,
-  langCode: string,
-  actionUrl: string
-): string {
-  const lang = getLanguage(langCode);
+export function sayAndGather(text: string, actionUrl: string): string {
   return twimlResponse(
-    `<Gather input="speech" language="${lang.twilioLocale}" speechTimeout="auto" action="${esc(
+    `<Gather input="speech" language="${TWILIO_LOCALE}" speechTimeout="auto" action="${esc(
       actionUrl
     )}" method="POST">` +
-      `<Say voice="${lang.twilioVoice}" language="${lang.twilioLocale}">${esc(text)}</Say>` +
+      `<Say voice="${TWILIO_VOICE}" language="${TWILIO_LOCALE}">${esc(text)}</Say>` +
       `</Gather>` +
       // If the caller stays silent, re-prompt once via the same action.
       `<Redirect method="POST">${esc(actionUrl)}</Redirect>`
@@ -33,22 +29,16 @@ export function sayAndGather(
 }
 
 // Say something and end the call.
-export function sayAndHangup(text: string, langCode: string): string {
-  const lang = getLanguage(langCode);
+export function sayAndHangup(text: string): string {
   return twimlResponse(
-    `<Say voice="${lang.twilioVoice}" language="${lang.twilioLocale}">${esc(text)}</Say><Hangup/>`
+    `<Say voice="${TWILIO_VOICE}" language="${TWILIO_LOCALE}">${esc(text)}</Say><Hangup/>`
   );
 }
 
 // Say something and dial a human.
-export function sayAndTransfer(
-  text: string,
-  langCode: string,
-  humanNumber: string
-): string {
-  const lang = getLanguage(langCode);
+export function sayAndTransfer(text: string, humanNumber: string): string {
   return twimlResponse(
-    `<Say voice="${lang.twilioVoice}" language="${lang.twilioLocale}">${esc(text)}</Say>` +
+    `<Say voice="${TWILIO_VOICE}" language="${TWILIO_LOCALE}">${esc(text)}</Say>` +
       `<Dial>${esc(humanNumber)}</Dial>`
   );
 }
